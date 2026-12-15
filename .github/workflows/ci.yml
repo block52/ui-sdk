@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn test
+      - run: yarn build
+      # What consumers install: the packed tarball must hold every entry package.json exports.
+      - name: Check the package contents
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e '
+            const files = new Set(require("./pack.json")[0].files.map(f => f.path));
+            const exported = [];
+            const walk = v => typeof v === "string" ? exported.push(v.replace(/^\.\//, "")) : Object.values(v).forEach(walk);
+            walk(require("./package.json").exports);
+            const missing = exported.filter(f => !files.has(f));
+            if (missing.length > 0) { console.error("Missing from the package:", missing.join(", ")); process.exit(1); }
+            console.log(`All ${exported.length} exported files are in the package.`);
+          '

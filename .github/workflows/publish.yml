@@ -1,0 +1,55 @@
+name: Publish (npm)
+
+# Publishes @block52/ui-sdk to npm when a GitHub release tagged vX.Y.Z is published (#3).
+#
+# No token: npm Trusted Publishing. The job's OIDC identity (id-token: write) is exchanged for a short-lived
+# credential, which needs a trusted publisher set on npmjs.com for this package:
+#   organisation block52, repository ui-sdk, workflow publish.yml.
+# Until that is set, this job fails at the publish step and nothing is published.
+#
+# To release: bump "version" in package.json through a PR, then
+#   gh release create vX.Y.Z --target <full commit sha> --title vX.Y.Z --notes "…"
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: startsWith(github.event.release.tag_name, 'v')
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          registry-url: "https://registry.npmjs.org"
+          cache: yarn
+
+      # Trusted Publishing needs npm >= 11.5.1.
+      - name: Upgrade npm for Trusted Publishing
+        run: npm install -g npm@latest
+
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn test
+      - run: yarn build
+
+      - name: Verify the version matches the release tag
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::package.json is $PKG_VERSION but the release tag is v$TAG_VERSION. Nothing was published."
+            exit 1
+          fi
+
+      - name: Publish to npm
+        run: npm publish --access public

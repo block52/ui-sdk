@@ -56,10 +56,19 @@ yarn lint
 
 ## Release
 
-```bash
-npm login        # @block52 org, once
-yarn release     # build + npm publish --access public
-```
+Publishing is done by CI, never from a laptop.
+
+1. Bump `version` in `package.json` through a PR.
+2. Publish a GitHub release tagged with the same version:
+
+   ```bash
+   gh release create v0.3.0 --target <full commit sha> --title v0.3.0 --notes "…"
+   ```
+
+3. `.github/workflows/publish.yml` lints, tests, builds, checks the tag matches `package.json` and runs `npm publish`.
+
+It uses npm Trusted Publishing, so there is no token to rotate. The package's settings on npmjs.com must list this
+repository and `publish.yml` as a trusted publisher.
 
 ## License
 
