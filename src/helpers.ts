@@ -28,3 +28,9 @@ export type { SngTournament, UpcomingSng } from "./utils/sngSchedule";
 export { pageInfo, paginate, pageButtons } from "./utils/paginate";
 export type { PageInfo } from "./utils/paginate";
 export { copyText } from "./utils/clipboard";
+
+// Shortening long values & relative time
+export { truncateMiddle } from "./utils/truncateMiddle";
+export { agoParts, timeAgo } from "./utils/timeAgo";
+export type { AgoParts, AgoUnit, Moment } from "./utils/timeAgo";
+

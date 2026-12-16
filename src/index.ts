@@ -22,6 +22,11 @@ export type { ToastItem } from "./context/ToastContext";
 export { useCopyToClipboard } from "./hooks/useCopyToClipboard";
 export { copyText } from "./utils/clipboard";
 
+// Shortening long values & relative time
+export { truncateMiddle } from "./utils/truncateMiddle";
+export { agoParts, timeAgo } from "./utils/timeAgo";
+export type { AgoParts, AgoUnit, Moment } from "./utils/timeAgo";
+
 // Type guards (null/empty/typeof checks — mirrors pvm/ts/src/utils/guards.ts)
 export { hasValue, isNullish, isEmpty, hasElements, safeLength, isBlank, hasContent, isRecord, isString, isNumber, isBoolean } from "./utils/guards";
 
