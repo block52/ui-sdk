@@ -42,6 +42,9 @@ import "@block52/ui-sdk/styles.css"; // once, at the app root
 - Sit & Go schedule: `parseSngSchedule` (https-only links), `getUpcomingSngs`, `formatCountdown`,
   `formatUtcLabel`, `formatLocalLabel` and the timezone math behind them
 - `paginate` / `pageInfo` / `pageButtons`, `copyText`, `useCopyToClipboard`
+- `truncateMiddle`: the start and end of a long address, hash or id ("b521rg…fj9p"); a short value comes back whole
+- `timeAgo` ("just now", "12s ago", "3m ago", "2h ago", "4d ago") and `agoParts` (the unit and count, for an app
+  that words it itself)
 
 Out of scope: poker-domain components (table, wallet, modals). Those stay in the desktop app.
 
