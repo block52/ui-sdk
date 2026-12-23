@@ -46,6 +46,29 @@ import "@block52/ui-sdk/styles.css"; // once, at the app root
 - `timeAgo` ("just now", "12s ago", "3m ago", "2h ago", "4d ago") and `agoParts` (the unit and count, for an app
   that words it itself)
 
+## Charts
+
+The dependency-free SVG chart kit shared by the website and the Circle console lives in its own entry, so apps that
+do not draw charts never load it:
+
+```tsx
+import { TrendChart, Donut, Gauge, HeatGrid, ShareBar, ProgressBar, Sparkline, useCountUp } from "@block52/ui-sdk/charts";
+import "@block52/ui-sdk/charts.css"; // once, at the app root
+```
+
+- `TrendChart` (wave, bars or table, with compare and zoom), `BarChart`, `Sparkline`, `Donut`, `Gauge`, `HeatGrid`,
+  `ShareBar`, `ProgressBar`, `ChartSwitch`, `useChartStyle`, `useCountUp`, the `CHART` colours
+- The maths behind them: `smoothPath`, `areaPath`, `ticksFor`, `changePct`, `changeText`, `changeTone`, `donutArcs`,
+  `peakCell`, `hourLabel`, `labelEvery`, `tipShift`, `cardShare`, `isFlat`
+
+**The charts need Tailwind.** Their layout is written in Tailwind utility classes, so the app must run Tailwind and
+scan this package, or the charts render unstyled:
+
+```js
+// tailwind.config.js
+content: ["./src/**/*.{ts,tsx}", "./node_modules/@block52/ui-sdk/dist/charts.{js,cjs}"],
+```
+
 Out of scope: poker-domain components (table, wallet, modals). Those stay in the desktop app.
 
 ## Develop
