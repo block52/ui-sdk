@@ -42,6 +42,9 @@ import "@block52/ui-sdk/styles.css"; // once, at the app root
 - Sit & Go schedule: `parseSngSchedule` (https-only links), `getUpcomingSngs`, `formatCountdown`,
   `formatUtcLabel`, `formatLocalLabel` and the timezone math behind them
 - `paginate` / `pageInfo` / `pageButtons`, `copyText`, `useCopyToClipboard`
+- `truncateMiddle`: the start and end of a long address, hash or id ("b521rg…fj9p"); a short value comes back whole
+- `timeAgo` ("just now", "12s ago", "3m ago", "2h ago", "4d ago") and `agoParts` (the unit and count, for an app
+  that words it itself)
 
 ## Charts
 
@@ -79,10 +82,19 @@ yarn lint
 
 ## Release
 
-```bash
-npm login        # @block52 org, once
-yarn release     # build + npm publish --access public
-```
+Publishing is done by CI, never from a laptop.
+
+1. Bump `version` in `package.json` through a PR.
+2. Publish a GitHub release tagged with the same version:
+
+   ```bash
+   gh release create v0.3.0 --target <full commit sha> --title v0.3.0 --notes "…"
+   ```
+
+3. `.github/workflows/publish.yml` lints, tests, builds, checks the tag matches `package.json` and runs `npm publish`.
+
+It uses npm Trusted Publishing, so there is no token to rotate. The package's settings on npmjs.com must list this
+repository and `publish.yml` as a trusted publisher.
 
 ## License
 

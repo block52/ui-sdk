@@ -1,6 +1,6 @@
 {
   "name": "@block52/ui-sdk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Shared React UI primitives for Block52 apps",
   "license": "CC0-1.0",
   "type": "module",
@@ -40,8 +40,7 @@
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint --ext .ts,.tsx src",
-    "test": "vitest run",
-    "release": "yarn build && npm publish --access public"
+    "test": "vitest run"
   },
   "peerDependencies": {
     "motion": ">=11",
