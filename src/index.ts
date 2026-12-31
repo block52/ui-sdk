@@ -13,6 +13,8 @@ export type { DropdownOption } from "./components/dropdown/Dropdown";
 export { default as SlidingTabs } from "./components/slidingTabs/SlidingTabs";
 export { default as CopyButton } from "./components/copyButton/CopyButton";
 export { default as ToastViewport } from "./components/toast/Toast";
+export { default as TickPills } from "./components/tickPills/TickPills";
+export type { TickPillOption } from "./components/tickPills/TickPills";
 
 // Shared helpers & context
 export { pageInfo, paginate, pageButtons } from "./utils/paginate";
@@ -21,6 +23,7 @@ export { ToastProvider, useToast } from "./context/ToastContext";
 export type { ToastItem } from "./context/ToastContext";
 export { useCopyToClipboard } from "./hooks/useCopyToClipboard";
 export { copyText } from "./utils/clipboard";
+export { useLatchedDelay, AUTO_ACTION_DELAY_MS } from "./hooks/useLatchedDelay";
 
 // Shortening long values & relative time
 export { truncateMiddle } from "./utils/truncateMiddle";

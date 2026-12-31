@@ -31,6 +31,7 @@ import "@block52/ui-sdk/styles.css"; // once, at the app root
 - `Dropdown`
 - `Pagination`
 - `SlidingTabs`
+- `TickPills`: a row of tick-to-arm pills where at most one is ticked and "none" is a normal state (the poker apps' pre-action bar)
 - `ToastViewport` (+ toast context)
 - `Tooltip`
 
@@ -42,6 +43,8 @@ import "@block52/ui-sdk/styles.css"; // once, at the app root
 - Sit & Go schedule: `parseSngSchedule` (https-only links), `getUpcomingSngs`, `formatCountdown`,
   `formatUtcLabel`, `formatLocalLabel` and the timezone math behind them
 - `paginate` / `pageInfo` / `pageButtons`, `copyText`, `useCopyToClipboard`
+- `useLatchedDelay` (+ `AUTO_ACTION_DELAY_MS`): latch, wait, fire once. The core of an action the app takes for the user when a
+  condition comes true; `fire` is read at fire time and a cancelled timer reopens the latch
 - `truncateMiddle`: the start and end of a long address, hash or id ("b521rg…fj9p"); a short value comes back whole
 - `timeAgo` ("just now", "12s ago", "3m ago", "2h ago", "4d ago") and `agoParts` (the unit and count, for an app
   that words it itself)
